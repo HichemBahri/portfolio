@@ -1,6 +1,6 @@
 import "./global.css";
 import type { Metadata } from "next";
-import { Fira_Code } from "next/font/google";
+import { Fira_Code, IBM_Plex_Sans, Sora } from "next/font/google";
 import { Navbar } from "./components/nav";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -8,10 +8,26 @@ import Footer from "./components/footer";
 import { baseUrl } from "./sitemap";
 import { SplashScreenProvider } from "./components/SplashScreenProvider";
 
+// Code font: kept only for real code (snippets, the about editor, the terminal)
 const firaCode = Fira_Code({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-fira-code",
+});
+
+// Headings, navigation and buttons
+const sora = Sora({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-sora",
+});
+
+// Body text
+const plexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-plex",
 });
 
 export const metadata: Metadata = {
@@ -63,8 +79,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={cx("", firaCode.variable)}>
-      <body className="border-border box-content min-h-screen font-mono antialiased">
+    <html
+      lang="en"
+      className={cx("", firaCode.variable, sora.variable, plexSans.variable)}
+    >
+      <body className="border-border box-content min-h-screen font-sans antialiased">
         <SplashScreenProvider>
           <div className="bg-background fixed inset-0 -z-20" />
           <main>

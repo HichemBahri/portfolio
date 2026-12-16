@@ -22,11 +22,10 @@ function buildRows(nodes: Node[], prefix = ""): Row[] {
     const last = i === nodes.length - 1;
     const branch = last ? "└── " : "├── ";
     const isFolder = Boolean(node.items?.length);
-    const name = node.path.split("/").pop() ?? node.title;
     const row: Row = {
       key: node.path,
       prefix: prefix + branch,
-      label: isFolder ? `${name}/` : `${name}.ts`,
+      label: isFolder ? `${node.title}/` : node.title,
       path: isFolder ? undefined : node.path,
       isFolder,
       color: node.color,

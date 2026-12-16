@@ -16,7 +16,9 @@ export const filters = [
     technologies: [
       { id: "fastapi", name: "FastAPI", icon: "devicon-fastapi-plain" },
       { id: "flask", name: "Flask", icon: "devicon-flask-original" },
+      { id: "next.js", name: "Next.js", icon: "devicon-nextjs-plain" },
       { id: "react", name: "React", icon: "devicon-react-original" },
+      { id: "tailwind css", name: "Tailwind CSS", icon: "devicon-tailwindcss-original" },
       { id: "bootstrap", name: "Bootstrap", icon: "devicon-bootstrap-plain" },
       { id: "customtkinter", name: "CustomTkinter", icon: "devicon-python-plain" },
     ],
@@ -39,6 +41,7 @@ export const filters = [
     name: "Infrastructure & Monitoring",
     technologies: [
       { id: "docker", name: "Docker", icon: "devicon-docker-plain" },
+      { id: "vercel", name: "Vercel", icon: "devicon-vercel-original" },
       { id: "elasticsearch", name: "Elasticsearch", icon: "devicon-elasticsearch-plain" },
       { id: "logstash", name: "Logstash", icon: "devicon-logstash-plain" },
       { id: "kibana", name: "Kibana", icon: "devicon-kibana-plain" },
@@ -371,6 +374,76 @@ export const projects = [
       { label: "Voice", value: "gTTS + pygame, sentence-level playback" },
       { label: "NLP", value: "NLTK (tokenising, VADER sentiment), spaCy" },
       { label: "Avatar", value: "python-avatars, SVG → PNG per expression" },
+    ],
+    codeSnippet: "",
+  },
+
+  {
+    id: 5,
+    slug: "portfolio",
+    title: "This Portfolio",
+    imageUrl: "/optimized/images/portfolio_cover-medium.webp",
+    backgroundImage: "/optimized/images/portfolio_cover-medium.webp",
+    logo: "/optimized/images/portfolio_logo-small.webp",
+    shortDescription:
+      "The site you are on: a terminal-inspired portfolio with an AI assistant that answers questions about me",
+    longDescription:
+      "The website you are looking at. I started from an open template by a friend and made it mine: every project, experience and page is driven by a few data files, the About section reads like a profile instead of source code, and an AI assistant answers visitors' questions using only what is written on the site. It also has a working contact form, downloadable CVs in English and Italian, and redeploys itself on every push.",
+    projectUrl: "https://hichem-bahri-portfolio.vercel.app",
+    difficulty: "2",
+    tags: ["web", "ai assistant", "next.js", "personal site"],
+    markdownFilename: "portfolio.md",
+    color: "#34d399",
+    technologies: [
+      {
+        name: "Next.js",
+        icon: "devicon-nextjs-plain",
+        version: "15",
+        description:
+          "App Router pages, server routes for the assistant and the contact form, automatic sitemap and link previews.",
+      },
+      {
+        name: "React",
+        icon: "devicon-react-original",
+        version: "19",
+        description: "Components for every page, with Framer Motion for the animations.",
+      },
+      {
+        name: "TypeScript",
+        icon: "devicon-typescript-plain",
+        description:
+          "Typed data files: one for projects, one for experience, one for the About pages.",
+      },
+      {
+        name: "Tailwind CSS",
+        icon: "devicon-tailwindcss-original",
+        version: "4",
+        description: "All styling, including the dark theme tokens and the font system.",
+      },
+      {
+        name: "Vercel",
+        icon: "devicon-vercel-original",
+        description: "Hosting; every push to GitHub rebuilds and publishes the site.",
+      },
+    ],
+    liveUrl: "https://hichem-bahri-portfolio.vercel.app",
+    repoUrl: "https://github.com/HichemBahri/portfolio",
+    gallery: [
+      "/optimized/images/portfolio_1-large.webp",
+      "/optimized/images/portfolio_4-large.webp",
+      "/optimized/images/portfolio_2-large.webp",
+      "/optimized/images/portfolio_3-large.webp",
+      "/optimized/images/portfolio_5-large.webp",
+      "/optimized/images/portfolio_6-large.webp",
+      "/optimized/images/portfolio_7-large.webp",
+      "/optimized/images/portfolio_8-large.webp",
+    ],
+    technicalDetails: [
+      { label: "Assistant", value: "Open-weight model on Groq, answers only from the site's own content" },
+      { label: "Contact form", value: "Resend, delivered to my inbox" },
+      { label: "Images", value: "WebP in three sizes, generated with sharp" },
+      { label: "Content", value: "Three data files and one Markdown file per project" },
+      { label: "Credits", value: "Based on a template by Iheb Belhadj" },
     ],
     codeSnippet: "",
   },

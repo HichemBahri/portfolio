@@ -256,6 +256,14 @@ table {
 }
 
 @theme inline {
+  --font-sans:
+    var(--font-plex), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-display:
+    var(--font-sora), var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-fira-code), ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -307,9 +315,14 @@ table {
 
   body {
     @apply bg-background text-foreground;
-    font-family:
-      var(--font-fira-code), ui-monospace, SFMono-Regular, Menlo, Monaco,
-      Consolas, "Liberation Mono", "Courier New", monospace;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
   }
 }
 

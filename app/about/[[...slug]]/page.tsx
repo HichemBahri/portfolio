@@ -11,8 +11,8 @@ export default async function AboutPage({ params }: AboutPageProps) {
   const currentParams = await params;
   const activeContentKey = currentParams.slug?.join("/") ?? "bio";
   const activeContent = mainContent[activeContentKey] ?? {
-    content: "// 404 - Content not found.",
-    language: "typescript",
+    content: "# Page not found\n\nPick a page from the list on the left.",
+    language: "markdown",
   };
 
   return (

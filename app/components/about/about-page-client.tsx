@@ -42,10 +42,13 @@ export function AboutPageClient({
   );
   const [fileDialogOpen, setFileDialogOpen] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
-  const activeFileName = activeContentKey.split("/").pop() ?? activeContentKey;
+  const activeTitle =
+    allSidebarItems.find(
+      (item) => item.path.replace("/about/", "") === activeContentKey,
+    )?.title ?? activeContentKey;
 
-  const [openTabs, setOpenTabs] = useLocalStorage<Tab[]>("openAboutTabs", [
-    { key: "bio", name: "bio", icon: FileCode, color: "text-red-400" },
+  const [openTabs, setOpenTabs] = useLocalStorage<Tab[]>("openAboutPages", [
+    { key: "bio", name: "about me", icon: FileCode, color: "text-red-400" },
   ]);
 
   useEffect(() => {
@@ -124,11 +127,11 @@ export function AboutPageClient({
                     contentPanel
                   ) : (
                     <ResizablePanelGroup direction="vertical">
-                      <ResizablePanel defaultSize={55} minSize={20}>
+                      <ResizablePanel defaultSize={60} minSize={20}>
                         {contentPanel}
                       </ResizablePanel>
                       <ResizableHandle withHandle className="bg-border" />
-                      <ResizablePanel defaultSize={45} minSize={20}>
+                      <ResizablePanel defaultSize={40} minSize={25}>
                         <Terminal
                           isMinimized={false}
                           onToggleMinimize={handleToggleTerminal}
@@ -138,7 +141,7 @@ export function AboutPageClient({
                   )}
                 </div>
                 {isTerminalMinimized && (
-                  <div className="h-10 shrink-0">
+                  <div className="h-12 shrink-0">
                     <Terminal
                       isMinimized={true}
                       onToggleMinimize={handleToggleTerminal}
@@ -156,18 +159,17 @@ export function AboutPageClient({
         <div className="flex h-full flex-col">
           {/* Current file + one clearly labelled way to switch */}
           <div className="border-border flex items-center justify-between gap-3 border-b px-4 py-3">
-            <p className="min-w-0 truncate font-mono text-lg text-slate-100">
-              {activeFileName}
-              <span className="text-slate-500">.ts</span>
+            <p className="font-display min-w-0 truncate text-lg font-semibold text-slate-100">
+              {activeTitle}
             </p>
             <ScreenDialog
               open={fileDialogOpen}
               onOpenChange={setFileDialogOpen}
-              title="which file?"
-              hint="tap a file to open it"
+              title="about hichem"
+              hint="tap a page to open it"
               trigger={
                 <BracketButton className="shrink-0">
-                  switch file ▾
+                  all pages ▾
                 </BracketButton>
               }
             >
@@ -186,12 +188,12 @@ export function AboutPageClient({
           <ScreenDialog
             open={terminalOpen}
             onOpenChange={setTerminalOpen}
-            title="ask me anything"
-            hint="an AI that knows my work"
+            title="ask my AI assistant"
+            hint="it has read my CV and projects"
             bodyClassName="mt-6"
             trigger={
               <BracketButton className="fixed right-4 bottom-16 z-40 border-2 border-cyan-400/40 bg-[#101822] px-4 py-2.5 shadow-[4px_4px_0_0_rgba(33,219,219,0.18)]">
-                ask ai
+                ask my AI assistant
               </BracketButton>
             }
           >

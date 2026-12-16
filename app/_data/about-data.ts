@@ -22,9 +22,15 @@ export const sidebarSections: {
   items: (SidebarItem & { label?: string; href?: string })[];
 }[] = [
   {
-    title: "personal-info",
+    title: "about hichem",
     value: "personal-info",
     items: [
+      {
+        title: "about me",
+        path: "/about/bio",
+        icon: FileBox,
+        color: "text-gray-400",
+      },
       {
         title: "experience",
         path: "/about/experience",
@@ -56,12 +62,6 @@ export const sidebarSections: {
             icon: GraduationCap,
           },
         ],
-      },
-      {
-        title: "index (bio)",
-        path: "/about/bio",
-        icon: FileBox,
-        color: "text-gray-400",
       },
       {
         title: "interests",
@@ -99,235 +99,229 @@ type Content = {
   content: string;
 };
 
+// Every entry is plain Markdown: the About page shows it as readable text,
+// and the AI assistant reads the same text as its knowledge about me.
 const contentMap: Record<string, Content> = {
   bio: {
-    language: "typescript",
-    content: `/* Bio
- *
- * Started in business intelligence, ended up building the systems
- * that turn messy company data into decisions.
- * Two master's degrees, six internships, one agentic AI platform.
- * */
+    language: "markdown",
+    content: `# Hi, I'm Hichem
 
-export const bio = {
-  name: "Mohamed Hichem Bahri",
-  role: "Data Engineer",
-  based_in: "Genova, Italy",
-  currently: "MSc Engineering Technology for Strategy and Security @ University of Genova",
-  previously: "MSc Big Data & E-commerce @ IHEC Carthage",
-  looking_for: "6-month master's thesis internship, from 2027-02",
-  languages: ["arabic", "french", "english", "italian"],
-};
+I'm a **data engineer** based in Genova, Italy. I started in business intelligence and ended up building the systems that turn messy company data into decisions.
 
-// git log --oneline career
-export const timeline = [
-  { date: "2022-07", note: "first internship: financial data at Zitouna Bank" },
-  { date: "2023-07", note: "first ML model, at ARSII" },
-  { date: "2024-01", note: "first dashboards in production, at Tac-Tic" },
-  { date: "2025-05", note: "ETL + Power BI for 25+ data sources at CEED" },
-  { date: "2026-03", note: "built SupplyScope, an agentic AI platform, as my thesis" },
-  { date: "2026-09", note: "moved to Genova for a second master's" },
-];`,
+## At a glance
+
+- **Now:** MSc in Engineering Technology for Strategy and Security at the University of Genova, on a MAECI scholarship
+- **Before:** MSc in Big Data & E-commerce at IHEC Carthage
+- **Experience:** six internships in data engineering, business analysis and machine learning
+- **Languages:** Arabic, French, English and Italian
+- **Looking for:** a six-month master's thesis internship from January 2027
+
+## My path so far
+
+- **2022** · First internship: financial data analysis at Zitouna Bank
+- **2023** · First machine-learning model, at ARSII
+- **2024** · First dashboards used by a whole company, at Tac-Tic
+- **2025** · Brought 25+ data sources into one dashboard at CEED, then moved to Genova for a second master's
+- **2026** · Built SupplyScope, an AI analytics platform, as my master's thesis
+
+> Short on time? Ask the AI assistant on this page. It has read my CV and my projects.`,
   },
 
   interests: {
-    language: "typescript",
-    content: `/* Interests
- *
- * The question behind most of my projects:
- * how do you get a machine to answer a business question correctly?
- * */
+    language: "markdown",
+    content: `# Interests
 
-export const interests = [
-  "LLM agents that query databases, and the guardrails around them",
-  "optimisation: turning a tender evaluation into a MILP problem",
-  "dashboards people actually open",
-];
+## At work
 
-// outside the terminal
-export const also = [
-  "Model United Nations: trained delegates, won Best Delegate",
-  "AIESEC: brand and communication for the local committee",
-];`,
+The question behind most of my projects: how do you get a machine to answer a business question correctly?
+
+- AI assistants that query company databases, and the safeguards around them
+- Optimisation: turning a decision such as "which supplier should win this tender?" into a problem a computer can solve
+- Dashboards people actually open
+
+## Away from the screen
+
+- **Chess**
+- **Debate and international affairs:** I was vice-president of my university's Model United Nations and won a Best Delegate award
+- **Swimming**
+- **Volunteering:** two years as brand manager at AIESEC`,
   },
 
   "education/unige": {
-    language: "typescript",
-    content: `/* University of Genova (STRATEGOS)
- *
- * MSc in Engineering Technology for Strategy and Security.
- * MAECI scholarship. Second master's, this time on the engineering side.
- * */
+    language: "markdown",
+    content: `# University of Genova
 
-export const degree = {
-  school: "Università degli Studi di Genova",
-  program: "Engineering Technology for Strategy and Security (STRATEGOS)",
-  years: "2025 - 2027",
-  scholarship: "MAECI (Italian Ministry of Foreign Affairs)",
-};
+**MSc in Engineering Technology for Strategy and Security (STRATEGOS)**
+2025 to September 2027 (expected) · MAECI scholarship from the Italian Ministry of Foreign Affairs
 
-export const next = {
-  when: "2027-02 to 2027-07",
-  what: "mandatory internship + master's thesis",
-  where: "data engineering, AI engineering or analytics, Italy",
-};`,
+My second master's, this time on the engineering side.
+
+## Main courses
+
+- Modelling and Design of Complex Systems
+- Operations Research for Strategic Decisions
+- Advanced Methods of Monitoring and Design of Systems
+- Computational Intelligence
+- Applied Reinforcement Learning and Strategic Programs
+- Strategic Business Management
+
+## What's next
+
+An internship and my master's thesis in the second semester, from January 2027, in data engineering, AI engineering or analytics.`,
   },
 
   "education/ihec": {
-    language: "typescript",
-    content: `/* IHEC Carthage
- *
- * Five years. A bachelor's in business intelligence,
- * then a master's in big data, defended in 2026.
- * */
+    language: "markdown",
+    content: `# IHEC Carthage
 
-export const timeline = [
-  { date: "2021", note: "Bachelor's in Business Intelligence" },
-  { date: "2024", note: "final-year project: monitoring and decision-support platform for ERP modules" },
-  { date: "2024", note: "MSc Big Data & E-commerce" },
-  { date: "2026", note: "thesis: SupplyScope, an agentic AI platform for EPC supply chains" },
-];
+Five years in Tunis: a bachelor's in business intelligence, then a master's in big data.
 
-// full write-up: ~/projects/supplyscope`,
+## MSc in Big Data & E-commerce
+
+2024 to 2026 · Thesis: **SupplyScope**, an AI platform that lets supply-chain teams question their data in plain language. You can read the full story on the Projects page.
+
+## Bachelor's degree in Business Intelligence
+
+2021 to 2024 · Final-year project: a monitoring and decision-support platform for a consulting firm, **Tac-Tic Consulting**. Also on the Projects page.`,
   },
 
   education: {
-    language: "typescript",
-    content: `// Select a sub-category from the education section to see details.`,
+    language: "markdown",
+    content: `# Education
+
+Select a sub-category from the education folder on the left:
+
+- [University of Genova](/about/education/unige): MSc in Engineering Technology for Strategy and Security
+- [IHEC Carthage](/about/education/ihec): MSc in Big Data & E-commerce, and a bachelor's in Business Intelligence`,
   },
 
   experience: {
-    language: "typescript",
-    content: `// Select a sub-category from the experience section to see details.`,
+    language: "markdown",
+    content: `# Experience
+
+Select a sub-category from the experience folder on the left:
+
+- [GETS](/about/experience/gets): AI and data engineering intern, 2026
+- [CEED Tunisia](/about/experience/ceed): business analysis intern, 2025
+- [Biomediqa](/about/experience/biomediqa): business analysis intern, 2024 to 2025
+- [Tac-Tic](/about/experience/tac-tic): business intelligence and web development intern, 2024
+- [ARSII](/about/experience/arsii): machine learning intern, 2023
+- [Zitouna Bank](/about/experience/zitouna): data analysis intern, 2022`,
   },
 
   "experience/gets": {
-    language: "typescript",
-    content: `/* GETS - Global Engineering for Technical Services, Sfax
- *
- * EPC contractor in oil & gas. Materials bought in Tunisia,
- * built on sites in Libya. My master's thesis lived here.
- * */
+    language: "markdown",
+    content: `# GETS
 
-export const timeline = [
-  { date: "2026-03", role: "AI / Data Engineering Intern", note: "master's thesis, 6 months" },
-];
+**AI and data engineering intern (master's thesis)**
+March to September 2026 · Remote from Genova · Global Engineering for Technical Services, Sfax
 
-// SupplyScope: ask the ERP a question in plain English, get a chart back
-export const supplyscope = {
-  agent: "LLM translates the question into read-only SQL, self-corrects on errors",
-  dashboards: "refresh live when the ERP changes",
-  models: ["delivery-risk prediction", "price prediction"],
-  decisions: ["rule-based alert engine", "multi-criteria supplier recommender", "MILP award optimiser (PuLP)"],
-};
+GETS is an engineering contractor in oil and gas. It buys materials in Tunisia and builds on sites in Libya, so every late delivery is expensive.
 
-export const delivery = {
-  method: "5 Scrum sprints",
-  tests: 133,
-  benchmark: "95.3% accuracy on 43 reproducible questions",
-  stack: ["Python", "PostgreSQL", "LangChain", "scikit-learn", "PuLP", "Flask", "Power BI"],
-};
+## What I built
 
-// full write-up: ~/projects/supplyscope`,
+**SupplyScope**: a platform where buyers ask a question in plain language and get a chart back, instead of waiting for someone who knows the database.
+
+- An AI assistant that turns a question into a safe, read-only database query and corrects its own mistakes
+- Dashboards that refresh by themselves when the company's data changes
+- Models that predict which deliveries are at risk of being late, and where prices are heading
+- Automatic alerts, a supplier recommender, and an optimiser that proposes how to award a tender
+
+## Results
+
+- **95.3%** of questions answered correctly on a 43-question test
+- **133** automated tests
+- Delivered in **5** sprints, working with the supply-chain and tendering teams
+
+**Tools:** Python, PostgreSQL, LangChain, scikit-learn, PuLP, Flask, Power BI`,
   },
 
   "experience/ceed": {
-    language: "typescript",
-    content: `/* CEED Tunisia, Tunis
- *
- * An entrepreneurship programme with data in 25+ places
- * and a monthly report built by hand. Not anymore.
- * */
+    language: "markdown",
+    content: `# CEED Tunisia
 
-export const timeline = [
-  { date: "2025-05", role: "Business Analysis Intern", note: "4 months" },
-];
+**Business analysis intern**
+May to August 2025 · Tunis
 
-export const pipeline = {
-  sources: "25+ Excel exports, forms and CRM extracts",
-  tool: "Python / pandas ETL",
-  output: "one reporting model",
-};
+An entrepreneurship programme with its data in more than 25 places and a monthly report built by hand.
 
-export const dashboard = {
-  tool: "Power BI",
-  replaced: "manual monthly reporting",
-  used_by: "leadership, for decisions",
-};`,
+## What I did
+
+- Built a pipeline that collects and cleans data from 25+ sources (Excel exports, forms, CRM extracts) into one reporting model
+- Designed a Power BI dashboard of the programme's key indicators
+
+## Result
+
+Manual monthly reporting was replaced by a live view that leadership uses for decisions.
+
+**Tools:** Python, pandas, Power BI`,
   },
 
   "experience/biomediqa": {
-    language: "typescript",
-    content: `/* Biomediqa, Tunis
- *
- * An ERP transformation. My job: find out what the business
- * actually needs before anyone writes code.
- * */
+    language: "markdown",
+    content: `# Biomediqa
 
-export const timeline = [
-  { date: "2024-09", role: "Business Analysis Intern", note: "6 months" },
-];
+**Business analysis intern**
+September 2024 to February 2025 · Tunis
 
-export const work = [
-  "gap analysis workshops with key stakeholders",
-  "functional requirements for the new ERP",
-  "as-is and to-be processes in BPMN",
-  "design reviews with stakeholders, iterated until validated",
-];`,
+The company was replacing its management software (ERP). My job was to find out what the business really needed before anyone wrote code.
+
+## What I did
+
+- Ran gap-analysis workshops with key stakeholders
+- Wrote the functional requirements for the new system
+- Mapped current and future processes as BPMN diagrams
+- Presented the designs to stakeholders and reworked them until they were validated`,
   },
 
   "experience/tac-tic": {
-    language: "typescript",
-    content: `/* Tac-Tic, Tunis
- *
- * First time my dashboards were used by people other than me.
- * */
+    language: "markdown",
+    content: `# Tac-Tic
 
-export const timeline = [
-  { date: "2024-01", role: "Business Intelligence & Web Development Intern", note: "6 months" },
-];
+**Business intelligence and web development intern**
+January to June 2024 · Tunis
 
-export const shipped = [
-  "Metabase as the company's open-source reporting layer",
-  "responsive web app with live dashboards for every department",
-];`,
+The first time my dashboards were used by people other than me.
+
+## What I delivered
+
+- Metabase as the company's open-source reporting tool, with all departmental data in one place
+- A web portal where each employee sees live dashboards for their own department
+
+The full story is on the Projects page, under **Tac-Tic Consulting**.
+
+**Tools:** Metabase, PostgreSQL, Python, Flask`,
   },
 
   "experience/arsii": {
-    language: "typescript",
-    content: `/* ARSII, Sousse
- *
- * Research association. Clinical data, a prediction task,
- * and my first real machine-learning model.
- * */
+    language: "markdown",
+    content: `# ARSII
 
-export const timeline = [
-  { date: "2023-07", role: "Machine Learning Intern", note: "2 months" },
-];
+**Machine learning intern**
+July to August 2023 · Sousse · Association for Scientific Research and Innovation in Informatics
 
-export const model = {
-  task: "liver-cancer prediction from clinical data",
-  steps: ["preprocessing", "feature engineering", "cross-validated model selection"],
-  with: "researchers, on cleaning and validating the medical datasets",
-};`,
+A research association, clinical data, and my first real machine-learning model.
+
+## What I did
+
+- Built and tuned a model that predicts liver cancer from clinical data
+- Worked with researchers to clean and validate the medical datasets, so the model learned from data it could trust`,
   },
 
   "experience/zitouna": {
-    language: "typescript",
-    content: `/* Zitouna Bank, Tunis
- *
- * Where it started. Excel, financial statements, loan files.
- * */
+    language: "markdown",
+    content: `# Zitouna Bank
 
-export const timeline = [
-  { date: "2022-07", role: "Data Analysis Intern", note: "3 months" },
-];
+**Data analysis intern**
+July to September 2022 · Tunis
 
-export const work = [
-  "financial data analysis for loan evaluations",
-  "financial-statement reviews",
-  "customer-service improvements",
-];`,
+Where it started: Excel, financial statements and loan files.
+
+## What I did
+
+- Analysed financial data to support loan evaluations
+- Reviewed financial statements
+- Suggested improvements to customer service based on the data`,
   },
 };
 

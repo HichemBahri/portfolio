@@ -2,6 +2,57 @@
 import { ScrollArea } from "../ui/scroll-area";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { type CSSProperties } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import Link from "next/link";
+
+// Readable rendering for the About files: plain headings, paragraphs and
+// lists, so a visitor reads a profile instead of decoding source code.
+const proseComponents: Record<string, React.ComponentType<any>> = {
+  h1: ({ node, ...props }) => (
+    <h1
+      className="text-foreground mb-4 text-3xl font-semibold tracking-tight md:text-4xl"
+      {...props}
+    />
+  ),
+  h2: ({ node, ...props }) => (
+    <h2
+      className="text-accent mt-9 mb-3 text-sm font-semibold tracking-[0.14em] uppercase"
+      {...props}
+    />
+  ),
+  p: ({ node, ...props }) => (
+    <p
+      className="text-muted-foreground my-3 text-base leading-7 md:text-[17px]"
+      {...props}
+    />
+  ),
+  strong: ({ node, ...props }) => (
+    <strong className="text-foreground font-semibold" {...props} />
+  ),
+  ul: ({ node, ...props }) => (
+    <ul className="my-3 flex flex-col gap-2 pl-5" {...props} />
+  ),
+  li: ({ node, ...props }) => (
+    <li
+      className="text-muted-foreground marker:text-accent list-disc pl-1 text-base leading-7 md:text-[17px]"
+      {...props}
+    />
+  ),
+  a: ({ node, href, ...props }) => (
+    <Link
+      href={href ?? "#"}
+      className="text-foreground decoration-accent font-medium underline underline-offset-4"
+      {...props}
+    />
+  ),
+  blockquote: ({ node, ...props }) => (
+    <blockquote
+      className="border-accent bg-card mt-9 rounded-r-lg border-l-2 px-4 py-1 [&_p]:text-sm"
+      {...props}
+    />
+  ),
+};
 
 const syntaxTheme: Record<string, CSSProperties> = {
   'code[class*="language-"]': {
@@ -62,6 +113,21 @@ type ContentPanelProps = {
 };
 
 export function ContentPanel({ content }: ContentPanelProps) {
+  if (content.language === "markdown") {
+    return (
+      <ScrollArea className="h-full w-full">
+        <article className="mx-auto max-w-3xl px-1 py-4 md:px-10 md:py-10">
+          <ReactMarkdown
+            components={proseComponents}
+            remarkPlugins={[remarkGfm]}
+          >
+            {content.content}
+          </ReactMarkdown>
+        </article>
+      </ScrollArea>
+    );
+  }
+
   return (
     <ScrollArea className="h-full w-full">
       <div className="md:p-4">
